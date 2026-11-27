@@ -1,0 +1,2 @@
+function fromFen(fen){const [layout,turn='w',castling='-',ep='-',half='0',full='1']=fen.split(' '),board=[];for(const ch of layout){if(ch==='/')continue;if(/\d/.test(ch))for(let n=0;n<Number(ch);n++)board.push(null);else board.push({type:ch.toLowerCase(),side:ch===ch.toUpperCase()?'w':'b'})}return {board,turn,rights:{wK:castling.includes('K'),wQ:castling.includes('Q'),bK:castling.includes('k'),bQ:castling.includes('q')},ep:ep==='-'?null:(8-Number(ep[1]))*8+'abcdefgh'.indexOf(ep[0]),halfmove:Number(half),fullmove:Number(full),history:[],moves:[]}}
+module.exports={fromFen};
