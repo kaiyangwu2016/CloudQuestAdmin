@@ -5,7 +5,7 @@ let playerSaved='',playerArmoryReturn=null;
 function savePlayer(){
  playerSave.gear={...equipment};playerSave.paid=robotPaid;playerSave.rewarded=[...rewarded];playerSave.poisoned=poisonedParty;
  const value=JSON.stringify(playerSave);if(value===playerSaved)return;
- try{localStorage.setItem(PLAYER_SAVE,value);playerSaved=value}catch{}
+ try{playerStorage.setItem(PLAYER_SAVE,value);playerSaved=value}catch{}
 }
 function evoPolygon(points,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(...points[0]);for(const p of points.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fill()}
 function ownedWeapon(id){return id==='pulse'||['sword','punch'].includes(id)&&equipment[id]===true}

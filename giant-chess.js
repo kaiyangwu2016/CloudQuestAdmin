@@ -25,9 +25,9 @@ function secondChessChance(){
  chessMatch=chessMatch.whiteCheckpoint;chessSelected=null;chessPromotion=null;chessPendingMove=null;chessDuel=null;keys={};saveChessMatch();refreshChessBoard();toast('Second chance! Your last turn is restored. Choose another move.');return true;
 }
 $('chess-second-chance').onclick=secondChessChance;
-function loadChessSaves(){try{const saved=JSON.parse(localStorage.getItem('cloud-quest-player-chess-v1')||'{}');return saved.version===1?saved:{version:1,matches:{}}}catch{return {version:1,matches:{}}}}
+function loadChessSaves(){try{const saved=JSON.parse(playerStorage.getItem('cloud-quest-arcade-chess-v1')||'{}');return saved.version===1?saved:{version:1,matches:{}}}catch{return {version:1,matches:{}}}}
 const chessSaves=loadChessSaves();
-function saveChessMatch(){if(!isChessChapter()||!chessMatch)return;chessSaves.matches[stage]=chessMatch;try{localStorage.setItem('cloud-quest-player-chess-v1',JSON.stringify(chessSaves))}catch{}}
+function saveChessMatch(){if(!isChessChapter()||!chessMatch)return;chessSaves.matches[stage]=chessMatch;try{playerStorage.setItem('cloud-quest-arcade-chess-v1',JSON.stringify(chessSaves))}catch{}}
 function validChessSave(s){return s&&Array.isArray(s.board)&&s.board.length===64&&s.rights&&['w','b'].includes(s.turn)&&s.board.filter(p=>p?.type==='k'&&p.side==='w').length===1&&s.board.filter(p=>p?.type==='k'&&p.side==='b').length===1&&s.board.every(p=>p===null||chessArsenal[p.type]&&['w','b'].includes(p.side))}
 function chessPieceSVG(type,side='w'){
  const fill=side==='w'?'#fff1cf':'#465575',stroke=side==='w'?'#596278':'#d2c8ee';

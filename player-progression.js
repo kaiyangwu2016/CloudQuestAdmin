@@ -2,7 +2,7 @@
 const playerIntro=intro;
 intro=function(i){
  if(!Number.isInteger(i)||i<0||i>=chapters.length)return false;
- punchingGloves=[];playerSave.highest=Math.max(playerSave.highest,i);playerSave.current=i;
+ punchingGloves=[];if(i<53){playerSave.highest=Math.max(playerSave.highest,i);playerSave.current=i;}
  playerIntro(i);savePlayer();refreshPlayerParts();return true;
 };
 function refreshPlayerParts(){
@@ -54,3 +54,10 @@ const playerCast=$('cast').onclick;
 window.addEventListener('blur',()=>{keys={}});
 if(playerSave.current>0){$('go').textContent='Continue adventure';$('modal-body').textContent='Your adventure is saved. Continue from '+chapters[playerSave.current].title+'. Earlier unlocked parts are available in the part selector.'}
 refreshPlayerParts();updateHUD();savePlayer();
+
+function recordSecretChapter(chapter){if(chapter<53)playerSave.highest=Math.max(playerSave.highest,chapter);savePlayer()}
+function resumeArcadeAdventure(){intro(Math.min(playModes.returnStage,52))}
+$('adventure-open').onclick=resumeArcadeAdventure;
+for(const [value,label] of [[53,'28 · Practice'],[54,'29 · Epic roast battle'],[55,'30 · Roast finals'],[56,'31 · Lead the beat'],[57,'32 · Echo championship']]){
+ const select=$('part-picker');select.innerHTML+='<option value="'+value+'">'+label+'</option>';
+}

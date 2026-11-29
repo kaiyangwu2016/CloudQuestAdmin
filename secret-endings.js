@@ -1,5 +1,5 @@
 'use strict';
-const ENDING_SAVE='cloud-quest-player-endings-v1',JOEY_ENDING_BATTLES=[21,26,29,30];
+const ENDING_SAVE='cloud-quest-arcade-endings-v1',JOEY_ENDING_BATTLES=[21,26,29,30];
 const swordFinishers=[
  {name:'Mega ChatGPT',weight:5,id:'mega',title:'Reality Split',text:'Mega ChatGPT steps through a blue rift. A gigantic energy sword flashes through Joey’s shadow chestplate, breaking the armor into light. The Shadow Lord dissolves into harmless ribbons of shadow.'},
  {name:'Gemini',weight:27,id:'gemini',title:'Twin-Star Reversal',text:'Two stars appear behind Joey. Gemini steps between them and drives a starlight sword through the shadow chestplate. The armor scatters into twin constellations.'},
@@ -15,9 +15,9 @@ const extraEndings=[
  {id:'mirror-door',title:'The Mirror in the Door',name:'The portal escape',hint:'Use Joey’s portals six times without taking damage between jumps.',text:'The sixth portal opens onto the first. Joey’s own shadow follows the loop and locks the wrong door. The team steps out through a reflection. Dragon Claw is still on Joey’s side, glaring at the empty doorway.'},
  {id:'team-encore',title:'The Eight-Voice Exit',name:'The entire team',hint:'In Part Ten, lead with all eight heroes and hold out for 20 seconds.',text:'All eight heroes finally strike the same note. Their powers become a single chord, and the containment spell opens like a curtain. Joey does not change his mind. The team simply gets out before he finishes complaining.'}
 ];
-function loadEndingState(){try{const s=JSON.parse(globalThis.localStorage?.getItem(ENDING_SAVE)||'null');if(s?.version===1||s?.version===2){if(s.version===1){for(const r of Object.values(s.routes||{})){const g=r.mega?[4,5,4]:[3,4,3];r.first=Math.min(r.first||0,g[0]);r.dodges=Math.min(r.dodges||0,g[2]);r.second=r.dodges>=g[2]?Math.min(r.second||0,g[1]):0}s.version=2}return s}}catch{}return {version:2,collection:{},routes:{},preferMega:false,lastCommon:null,lastBattle:21}}
+function loadEndingState(){try{const s=JSON.parse(playerStorage?.getItem(ENDING_SAVE)||'null');if(s?.version===1||s?.version===2){if(s.version===1){for(const r of Object.values(s.routes||{})){const g=r.mega?[4,5,4]:[3,4,3];r.first=Math.min(r.first||0,g[0]);r.dodges=Math.min(r.dodges||0,g[2]);r.second=r.dodges>=g[2]?Math.min(r.second||0,g[1]):0}s.version=2}return s}}catch{}return {version:2,collection:{},routes:{},preferMega:false,lastCommon:null,lastBattle:21}}
 let endingState=loadEndingState(),endingSaved='',endingThreats=new Map(),endingGalleryReturn=null,endingScene=null,endingTalks=0,endingTalkCD=0,endingPortalJumps=0,endingBoatHits=0,endingLeaders=new Set();
-function saveEndings(){const s=JSON.stringify(endingState);if(s===endingSaved)return;endingSaved=s;try{globalThis.localStorage?.setItem(ENDING_SAVE,s)}catch{}}
+function saveEndings(){const s=JSON.stringify(endingState);if(s===endingSaved)return;endingSaved=s;try{playerStorage?.setItem(ENDING_SAVE,s)}catch{}}
 const inEndingBattle=()=>JOEY_ENDING_BATTLES.includes(stage);
 function currentEndingRoute(){
  const key=String(stage);if(!endingState.routes[key])endingState.routes[key]={first:0,second:0,dodges:0,mega:!!endingState.preferMega};return endingState.routes[key];

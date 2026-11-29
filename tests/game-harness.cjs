@@ -13,7 +13,7 @@ function game(options = {}) {
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
       style: {}, hidden: false, textContent: '', innerHTML: '', handlers: {},
-      addEventListener(event, handler) { this.handlers[event] = handler; },
+      addEventListener(event, handler) { const previous=this.handlers[event];this.handlers[event]=previous?value=>{previous(value);handler(value)}:handler; },
       getContext: () => drawing,
       showModal() { this.open = true; },
       close() { this.open = false; this.handlers.close?.(); },
@@ -22,7 +22,7 @@ function game(options = {}) {
   }
   const context = vm.createContext({
     document: {getElementById: element, querySelectorAll: () => []},
-    window: {addEventListener(event, handler) {
+    window: {SpeechRecognition:options.speechRecognition,webkitSpeechRecognition:options.webkitSpeechRecognition,location:{reload() {}},addEventListener(event, handler) {
       if (!handlers.has(event)) handlers.set(event, []);
       handlers.get(event).push(handler);
     }},
@@ -30,7 +30,7 @@ function game(options = {}) {
     Math, console,
     localStorage: {getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value)},
   });
-  for (const file of ['player-state.js', 'game.js', 'part-three.js', 'later-parts.js', 'finale-parts.js', 'escape-parts.js', 'rhythm-market.js', 'player-gear.js', 'secret-endings.js', 'chess-rules.js', 'giant-chess.js', 'player-progression.js']) {
+  for (const file of ['player-profiles.js', 'player-state.js', 'game.js', 'part-three.js', 'later-parts.js', 'finale-parts.js', 'escape-parts.js', 'rhythm-market.js', 'player-gear.js', 'secret-endings.js', 'chess-rules.js', 'giant-chess.js', 'player-progression.js', 'chess-workshop.js', 'chess-custom-powers.js', 'practice-modes.js', 'sandbox-builder.js', 'game-help.js', 'roast-battle.js', 'roast-replies.js', 'voice-input.js', 'echo-battle.js', 'arcade-menu.js', 'player-profile-ui.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context);
   }
   let now = 0;
